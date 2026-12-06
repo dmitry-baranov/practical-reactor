@@ -22,6 +22,7 @@ class limited_demand
                 "See: https://projectreactor.io/docs/core/release/reference/#_on_backpressure_and_ways_to_reshape_requests");
     }
 }
+
 @Mojo(name = "uuid_generator")
 class uuid_generator
         extends AbstractMojo implements Hint {

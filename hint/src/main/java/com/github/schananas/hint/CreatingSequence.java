@@ -8,7 +8,8 @@ class value_I_already_have_mono
         extends AbstractMojo implements Hint {
 
     public void execute() {
-        printHint("Creating a New Sequence that emits a T, and you already have:  https://projectreactor.io/docs/core/release/reference/#which.create");
+        printHint(
+                "Creating a New Sequence that emits a T, and you already have:  https://projectreactor.io/docs/core/release/reference/#which.create");
     }
 }
 
@@ -17,7 +18,8 @@ class potentially_null_mono
         extends AbstractMojo implements Hint {
 
     public void execute() {
-        printHint("Creating a New Sequence from a potentially null T: https://projectreactor.io/docs/core/release/reference/#which.create");
+        printHint(
+                "Creating a New Sequence from a potentially null T: https://projectreactor.io/docs/core/release/reference/#which.create");
     }
 }
 
@@ -26,7 +28,8 @@ class optional_value
         extends AbstractMojo implements Hint {
 
     public void execute() {
-        printHint("Creating a New Sequence from an Optional<T>: https://projectreactor.io/docs/core/release/reference/#which.create");
+        printHint(
+                "Creating a New Sequence from an Optional<T>: https://projectreactor.io/docs/core/release/reference/#which.create");
     }
 }
 
@@ -35,7 +38,8 @@ class callable_counter
         extends AbstractMojo implements Hint {
 
     public void execute() {
-        printHint("Creating a New Sequence that emits from various single-valued sources such as task: https://projectreactor.io/docs/core/release/reference/#which.create");
+        printHint(
+                "Creating a New Sequence that emits from various single-valued sources such as task: https://projectreactor.io/docs/core/release/reference/#which.create");
     }
 }
 

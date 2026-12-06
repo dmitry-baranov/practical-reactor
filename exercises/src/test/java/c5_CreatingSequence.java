@@ -13,8 +13,10 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Stream;
 
 /**
- * In this chapter we are going to cover fundamentals of how to create a sequence. At the end of this
- * chapter we will tackle more complex methods like generate, create, push, and we will meet them again in following
+ * In this chapter we are going to cover fundamentals of how to create a
+ * sequence. At the end of this
+ * chapter we will tackle more complex methods like generate, create, push, and
+ * we will meet them again in following
  * chapters like Sinks and Backpressure.
  *
  * Read first:
@@ -39,11 +41,11 @@ public class c5_CreatingSequence {
     @Test
     public void value_I_already_have_mono() {
         String valueIAlreadyHave = "value";
-        Mono<String> valueIAlreadyHaveMono = null; //todo: change this line only
+        Mono<String> valueIAlreadyHaveMono = null; // todo: change this line only
 
         StepVerifier.create(valueIAlreadyHaveMono)
-                    .expectNext("value")
-                    .verifyComplete();
+                .expectNext("value")
+                .verifyComplete();
     }
 
     /**
@@ -52,10 +54,10 @@ public class c5_CreatingSequence {
     @Test
     public void potentially_null_mono() {
         String potentiallyNull = null;
-        Mono<String> potentiallyNullMono = null; //todo change this line only
+        Mono<String> potentiallyNullMono = null; // todo change this line only
 
         StepVerifier.create(potentiallyNullMono)
-                    .verifyComplete();
+                .verifyComplete();
     }
 
     /**
@@ -64,11 +66,11 @@ public class c5_CreatingSequence {
     @Test
     public void optional_value() {
         Optional<String> optionalValue = Optional.of("optional");
-        Mono<String> optionalMono = null; //todo: change this line only
+        Mono<String> optionalMono = null; // todo: change this line only
 
         StepVerifier.create(optionalMono)
-                    .expectNext("optional")
-                    .verifyComplete();
+                .expectNext("optional")
+                .verifyComplete();
     }
 
     /**
@@ -82,11 +84,11 @@ public class c5_CreatingSequence {
             return callableCounter.incrementAndGet();
         };
 
-        Mono<Integer> callableCounterMono = null; //todo: change this line only
+        Mono<Integer> callableCounterMono = null; // todo: change this line only
 
         StepVerifier.create(callableCounterMono.repeat(2))
-                    .expectNext(1, 2, 3)
-                    .verifyComplete();
+                .expectNext(1, 2, 3)
+                .verifyComplete();
     }
 
     /**
@@ -99,11 +101,11 @@ public class c5_CreatingSequence {
             System.out.println("You are incrementing a counter via Future!");
             return futureCounter.incrementAndGet();
         });
-        Mono<Integer> futureCounterMono = null; //todo: change this line only
+        Mono<Integer> futureCounterMono = null; // todo: change this line only
 
         StepVerifier.create(futureCounterMono)
-                    .expectNext(1)
-                    .verifyComplete();
+                .expectNext(1)
+                .verifyComplete();
     }
 
     /**
@@ -116,10 +118,10 @@ public class c5_CreatingSequence {
             runnableCounter.incrementAndGet();
             System.out.println("You are incrementing a counter via Runnable!");
         };
-        Mono<Integer> runnableMono = null; //todo: change this line only
+        Mono<Integer> runnableMono = null; // todo: change this line only
 
         StepVerifier.create(runnableMono.repeat(2))
-                    .verifyComplete();
+                .verifyComplete();
 
         Assertions.assertEquals(3, runnableCounter.get());
     }
@@ -129,10 +131,10 @@ public class c5_CreatingSequence {
      */
     @Test
     public void acknowledged() {
-        Mono<String> acknowledged = null; //todo: change this line only
+        Mono<String> acknowledged = null; // todo: change this line only
 
         StepVerifier.create(acknowledged)
-                    .verifyComplete();
+                .verifyComplete();
     }
 
     /**
@@ -140,24 +142,25 @@ public class c5_CreatingSequence {
      */
     @Test
     public void seen() {
-        Mono<String> seen = null; //todo: change this line only
+        Mono<String> seen = null; // todo: change this line only
 
         StepVerifier.create(seen.timeout(Duration.ofSeconds(5)))
-                    .expectSubscription()
-                    .expectNoEvent(Duration.ofSeconds(4))
-                    .verifyTimeout(Duration.ofSeconds(5));
+                .expectSubscription()
+                .expectNoEvent(Duration.ofSeconds(4))
+                .verifyTimeout(Duration.ofSeconds(5));
     }
 
     /**
-     * Create Mono that completes exceptionally with exception `IllegalStateException`.
+     * Create Mono that completes exceptionally with exception
+     * `IllegalStateException`.
      */
     @Test
     public void trouble_maker() {
-        Mono<String> trouble = null; //todo: change this line
+        Mono<String> trouble = null; // todo: change this line
 
         StepVerifier.create(trouble)
-                    .expectError(IllegalStateException.class)
-                    .verify();
+                .expectError(IllegalStateException.class)
+                .verify();
     }
 
     /**
@@ -165,12 +168,12 @@ public class c5_CreatingSequence {
      */
     @Test
     public void from_array() {
-        Integer[] array = {1, 2, 3, 4, 5};
-        Flux<Integer> arrayFlux = null; //todo: change this line only
+        Integer[] array = { 1, 2, 3, 4, 5 };
+        Flux<Integer> arrayFlux = null; // todo: change this line only
 
         StepVerifier.create(arrayFlux)
-                    .expectNext(1, 2, 3, 4, 5)
-                    .verifyComplete();
+                .expectNext(1, 2, 3, 4, 5)
+                .verifyComplete();
     }
 
     /**
@@ -179,11 +182,11 @@ public class c5_CreatingSequence {
     @Test
     public void from_list() {
         List<String> list = Arrays.asList("1", "2", "3", "4", "5");
-        Flux<String> listFlux = null; //todo: change this line only
+        Flux<String> listFlux = null; // todo: change this line only
 
         StepVerifier.create(listFlux)
-                    .expectNext("1", "2", "3", "4", "5")
-                    .verifyComplete();
+                .expectNext("1", "2", "3", "4", "5")
+                .verifyComplete();
     }
 
     /**
@@ -192,11 +195,11 @@ public class c5_CreatingSequence {
     @Test
     public void from_stream() {
         Stream<String> stream = Stream.of("5", "6", "7", "8", "9");
-        Flux<String> streamFlux = null; //todo: change this line only
+        Flux<String> streamFlux = null; // todo: change this line only
 
         StepVerifier.create(streamFlux)
-                    .expectNext("5", "6", "7", "8", "9")
-                    .verifyComplete();
+                .expectNext("5", "6", "7", "8", "9")
+                .verifyComplete();
     }
 
     /**
@@ -204,17 +207,17 @@ public class c5_CreatingSequence {
      */
     @Test
     public void interval() {
-        Flux<Long> interval = null; //todo: change this line only
+        Flux<Long> interval = null; // todo: change this line only
 
         System.out.println("Interval: ");
         StepVerifier.create(interval.take(3).doOnNext(System.out::println))
-                    .expectSubscription()
-                    .expectNext(0L)
-                    .expectNoEvent(Duration.ofMillis(900))
-                    .expectNext(1L)
-                    .expectNoEvent(Duration.ofMillis(900))
-                    .expectNext(2L)
-                    .verifyComplete();
+                .expectSubscription()
+                .expectNext(0L)
+                .expectNoEvent(Duration.ofMillis(900))
+                .expectNext(1L)
+                .expectNoEvent(Duration.ofMillis(900))
+                .expectNext(2L)
+                .verifyComplete();
     }
 
     /**
@@ -222,31 +225,33 @@ public class c5_CreatingSequence {
      */
     @Test
     public void range() {
-        Flux<Integer> range = null; //todo: change this line only
+        Flux<Integer> range = null; // todo: change this line only
 
         System.out.println("Range: ");
         StepVerifier.create(range.doOnNext(System.out::println))
-                    .expectNext(-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5)
-                    .verifyComplete();
+                .expectNext(-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5)
+                .verifyComplete();
     }
 
     /**
-     * Create Callable that increments the counter and returns the counter value, and then use `repeat()` operator to create Flux that emits
+     * Create Callable that increments the counter and returns the counter value,
+     * and then use `repeat()` operator to create Flux that emits
      * values from 0 to 10.
      */
     @Test
     public void repeat() {
         AtomicInteger counter = new AtomicInteger(0);
-        Flux<Integer> repeated = null; //todo: change this line
+        Flux<Integer> repeated = null; // todo: change this line
 
         System.out.println("Repeat: ");
         StepVerifier.create(repeated.doOnNext(System.out::println))
-                    .expectNext(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
-                    .verifyComplete();
+                .expectNext(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+                .verifyComplete();
     }
 
     /**
-     * Following example is just a basic usage of `generate,`create`,`push` sinks. We will learn how to use them in a
+     * Following example is just a basic usage of `generate,`create`,`push` sinks.
+     * We will learn how to use them in a
      * more complex scenarios when we tackle backpressure.
      *
      * Answer:
@@ -257,52 +262,53 @@ public class c5_CreatingSequence {
     public void generate_programmatically() {
 
         Flux<Integer> generateFlux = Flux.generate(sink -> {
-            //todo: fix following code so it emits values from 0 to 5 and then completes
+            // todo: fix following code so it emits values from 0 to 5 and then completes
         });
 
-        //------------------------------------------------------
+        // ------------------------------------------------------
 
         Flux<Integer> createFlux = Flux.create(sink -> {
-            //todo: fix following code so it emits values from 0 to 5 and then completes
+            // todo: fix following code so it emits values from 0 to 5 and then completes
         });
 
-        //------------------------------------------------------
+        // ------------------------------------------------------
 
         Flux<Integer> pushFlux = Flux.push(sink -> {
-            //todo: fix following code so it emits values from 0 to 5 and then completes
+            // todo: fix following code so it emits values from 0 to 5 and then completes
         });
 
         StepVerifier.create(generateFlux)
-                    .expectNext(0, 1, 2, 3, 4, 5)
-                    .verifyComplete();
+                .expectNext(0, 1, 2, 3, 4, 5)
+                .verifyComplete();
 
         StepVerifier.create(createFlux)
-                    .expectNext(0, 1, 2, 3, 4, 5)
-                    .verifyComplete();
+                .expectNext(0, 1, 2, 3, 4, 5)
+                .verifyComplete();
 
         StepVerifier.create(pushFlux)
-                    .expectNext(0, 1, 2, 3, 4, 5)
-                    .verifyComplete();
+                .expectNext(0, 1, 2, 3, 4, 5)
+                .verifyComplete();
     }
 
     /**
-     * Something is wrong with the following code. Find the bug and fix it so test passes.
+     * Something is wrong with the following code. Find the bug and fix it so test
+     * passes.
      */
     @Test
     public void multi_threaded_producer() {
-        //todo: find a bug and fix it!
+        // todo: find a bug and fix it!
         Flux<Integer> producer = Flux.push(sink -> {
             for (int i = 0; i < 100; i++) {
                 int finalI = i;
-                new Thread(() -> sink.next(finalI)).start(); //don't change this line!
+                new Thread(() -> sink.next(finalI)).start(); // don't change this line!
             }
         });
 
-        //do not change code below
+        // do not change code below
         StepVerifier.create(producer
-                                    .doOnNext(System.out::println)
-                                    .take(100))
-                    .expectNextCount(100)
-                    .verifyComplete();
+                .doOnNext(System.out::println)
+                .take(100))
+                .expectNextCount(100)
+                .verifyComplete();
     }
 }

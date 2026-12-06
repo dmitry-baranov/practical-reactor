@@ -12,8 +12,8 @@ public class ContextBase {
 
     public Mono<Void> openConnection() {
         return Mono.fromRunnable(() -> System.out.println("Opening connection!"))
-                   .delaySubscription(Duration.ofMillis(500))
-                   .then();
+                .delaySubscription(Duration.ofMillis(500))
+                .then();
     }
 
     public static class Message {

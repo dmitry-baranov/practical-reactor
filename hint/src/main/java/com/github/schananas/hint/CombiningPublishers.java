@@ -17,7 +17,8 @@ class task_executor
         extends AbstractMojo implements Hint {
 
     public void execute() {
-        printHint("You want to transform existing data running an asynchronous task for each source item https://projectreactor.io/docs/core/release/reference/#which.values");
+        printHint(
+                "You want to transform existing data running an asynchronous task for each source item https://projectreactor.io/docs/core/release/reference/#which.values");
     }
 }
 
@@ -26,7 +27,8 @@ class streaming_service
         extends AbstractMojo implements Hint {
 
     public void execute() {
-        printHint("You want to transform existing data running an asynchronous task for each source item where the async task can return multiple values, from a Mono source: https://projectreactor.io/docs/core/release/reference/#which.values");
+        printHint(
+                "You want to transform existing data running an asynchronous task for each source item where the async task can return multiple values, from a Mono source: https://projectreactor.io/docs/core/release/reference/#which.values");
     }
 }
 
@@ -35,7 +37,8 @@ class i_am_rubber_you_are_glue
         extends AbstractMojo implements Hint {
 
     public void execute() {
-        printHint("You want to combine publishers in sequential order: https://projectreactor.io/docs/core/release/reference/#which.values");
+        printHint(
+                "You want to combine publishers in sequential order: https://projectreactor.io/docs/core/release/reference/#which.values");
     }
 }
 

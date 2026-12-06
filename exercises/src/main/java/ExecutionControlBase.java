@@ -19,24 +19,22 @@ public class ExecutionControlBase {
 
     public Flux<String> semaphore() {
         return Flux.interval(
-                Duration.ofMillis(2250)
-        ).map(s -> "go").doOnNext(s -> System.out.println("Semaphore says: " + s));
+                Duration.ofMillis(2250)).map(s -> "go").doOnNext(s -> System.out.println("Semaphore says: " + s));
     }
 
     public Flux<Mono<String>> tasks() {
         return Flux.just(Mono.just("1")
-                             .doOnNext(n -> System.out.println("Executing task #1..."))
-                             .delayElement(Duration.ofMillis(900))
-                             .subscribeOn(Schedulers.boundedElastic()),
-                         Mono.just("2")
-                             .doOnNext(n -> System.out.println("Executing task #2..."))
-                             .delayElement(Duration.ofMillis(1000))
-                             .subscribeOn(Schedulers.boundedElastic()),
-                         Mono.just("3")
-                             .doOnNext(n -> System.out.println("Executing task #3..."))
-                             .delayElement(Duration.ofMillis(800))
-                             .subscribeOn(Schedulers.boundedElastic())
-        );
+                .doOnNext(n -> System.out.println("Executing task #1..."))
+                .delayElement(Duration.ofMillis(900))
+                .subscribeOn(Schedulers.boundedElastic()),
+                Mono.just("2")
+                        .doOnNext(n -> System.out.println("Executing task #2..."))
+                        .delayElement(Duration.ofMillis(1000))
+                        .subscribeOn(Schedulers.boundedElastic()),
+                Mono.just("3")
+                        .doOnNext(n -> System.out.println("Executing task #3..."))
+                        .delayElement(Duration.ofMillis(800))
+                        .subscribeOn(Schedulers.boundedElastic()));
     }
 
     public static void blockingCall() {
@@ -50,17 +48,17 @@ public class ExecutionControlBase {
 
     public Flux<Event> eventProcessor() {
         return Flux.range(0, 500)
-                   .doOnNext(n -> System.out.println("Processing event #" + n))
-                   .map(i -> new Event(i % 2 == 0 ? "event#:" + i : "", "Event #" + UUID.randomUUID()));
+                .doOnNext(n -> System.out.println("Processing event #" + n))
+                .map(i -> new Event(i % 2 == 0 ? "event#:" + i : "", "Event #" + UUID.randomUUID()));
     }
 
     AtomicInteger counter = new AtomicInteger(0);
 
     public Mono<Void> appendToStore(String eventJson) {
         return Mono.just(eventJson)
-                   .delayElement(Duration.ofMillis(50))
-                   .doOnNext(s -> System.out.println("Appending event to store: " + counter.incrementAndGet()))
-                   .then();
+                .delayElement(Duration.ofMillis(50))
+                .doOnNext(s -> System.out.println("Appending event to store: " + counter.incrementAndGet()))
+                .then();
     }
 
     public static class Event {

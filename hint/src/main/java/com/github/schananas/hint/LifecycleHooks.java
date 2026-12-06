@@ -8,7 +8,8 @@ class no_subscription_no_gains
         extends AbstractMojo implements Hint {
 
     public void execute() {
-        printHint("Without modifying the sequence, you want to execute additional behavior on post-subscription: https://projectreactor.io/docs/core/release/reference/#which.peeking");
+        printHint(
+                "Without modifying the sequence, you want to execute additional behavior on post-subscription: https://projectreactor.io/docs/core/release/reference/#which.peeking");
     }
 }
 
@@ -17,7 +18,8 @@ class be_there_early
         extends AbstractMojo implements Hint {
 
     public void execute() {
-        printHint("Without modifying the sequence, you want to execute additional behavior on start of the sequence: https://projectreactor.io/docs/core/release/reference/#which.peeking");
+        printHint(
+                "Without modifying the sequence, you want to execute additional behavior on start of the sequence: https://projectreactor.io/docs/core/release/reference/#which.peeking");
     }
 }
 
@@ -26,7 +28,8 @@ class atomic_counter
         extends AbstractMojo implements Hint {
 
     public void execute() {
-        printHint("Without modifying the sequence, you want to execute additional behavior on emissions: https://projectreactor.io/docs/core/release/reference/#which.peeking");
+        printHint(
+                "Without modifying the sequence, you want to execute additional behavior on emissions: https://projectreactor.io/docs/core/release/reference/#which.peeking");
     }
 }
 
@@ -35,7 +38,8 @@ class successfully_executed
         extends AbstractMojo implements Hint {
 
     public void execute() {
-        printHint("Without modifying the sequence, you want to execute additional behavior on completion: https://projectreactor.io/docs/core/release/reference/#which.peeking");
+        printHint(
+                "Without modifying the sequence, you want to execute additional behavior on completion: https://projectreactor.io/docs/core/release/reference/#which.peeking");
     }
 }
 

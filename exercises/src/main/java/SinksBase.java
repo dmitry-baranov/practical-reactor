@@ -12,12 +12,12 @@ public class SinksBase {
         Executors.newScheduledThreadPool(1).schedule(operation, 5, TimeUnit.SECONDS);
     }
 
-    //don't change me
+    // don't change me
     public void doSomeWork() {
         System.out.println("Doing some work");
     }
 
-    //don't change me
+    // don't change me
     public List<Integer> get_measures_readings() {
         System.out.println("Reading measurements...");
         System.out.println("Got: 0x0800");

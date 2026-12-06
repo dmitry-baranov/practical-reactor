@@ -30,23 +30,22 @@ public class CombiningPublishersBase {
 
     public Flux<Mono<Void>> taskExecutor() {
         return Flux.range(1, 10)
-                   //.delayElements(Duration.ofMillis(250))
-                   .map(i -> Mono.<Void>fromRunnable(() -> {
-                       System.out.println("Executing task: #" + i);
-                       taskCounter.incrementAndGet();
-                   }).subscribeOn(Schedulers.parallel()));
+                // .delayElements(Duration.ofMillis(250))
+                .map(i -> Mono.<Void>fromRunnable(() -> {
+                    System.out.println("Executing task: #" + i);
+                    taskCounter.incrementAndGet();
+                }).subscribeOn(Schedulers.parallel()));
     }
 
     public Mono<Flux<Message>> streamingService() {
         return Mono.just(Flux.range(1, 10)
-                             .delayElements(Duration.ofMillis(250))
-                             .map(i ->
-                                          new Message("chunk:" + i, UUID.randomUUID().toString()))
-                             .doOnNext(msg -> System.out.println("-> msg#" + msg.metaData))
-                             .doOnSubscribe(s -> System.out.println("Streaming started..."))
-                             .delaySubscription(Duration.ofMillis(750))
-                             .doOnComplete(() -> System.out.println("Streaming finished!")))
-                   .doOnSubscribe(s -> System.out.println("Connecting to the service..."));
+                .delayElements(Duration.ofMillis(250))
+                .map(i -> new Message("chunk:" + i, UUID.randomUUID().toString()))
+                .doOnNext(msg -> System.out.println("-> msg#" + msg.metaData))
+                .doOnSubscribe(s -> System.out.println("Streaming started..."))
+                .delaySubscription(Duration.ofMillis(750))
+                .doOnComplete(() -> System.out.println("Streaming finished!")))
+                .doOnSubscribe(s -> System.out.println("Connecting to the service..."));
     }
 
     public Flux<Integer> numberService1() {
@@ -59,7 +58,7 @@ public class CombiningPublishersBase {
 
     public Flux<String> listAllUsers() {
         return Flux.range(1, 10)
-                   .map(i -> "user" + i);
+                .map(i -> "user" + i);
     }
 
     public Flux<String> getStocksLocalCache() {
@@ -72,41 +71,41 @@ public class CombiningPublishersBase {
 
     public Flux<String> getStocksRest() {
         return Flux.range(10, 6)
-                   .map(i -> i + "$")
-                   .doOnNext(n -> System.out.println("(REST) Got stock, price: " + n))
-                   .delaySubscription(Duration.ofMillis(100));
+                .map(i -> i + "$")
+                .doOnNext(n -> System.out.println("(REST) Got stock, price: " + n))
+                .delaySubscription(Duration.ofMillis(100));
     }
 
     public Flux<String> getStocksGrpc() {
         return Flux.range(1, 5)
-                   .map(i -> i + "$")
-                   .doOnNext(n -> System.out.println("(GRPC) Got stock, price: " + n))
-                   .delaySubscription(Duration.ofMillis(30));
+                .map(i -> i + "$")
+                .doOnNext(n -> System.out.println("(GRPC) Got stock, price: " + n))
+                .delaySubscription(Duration.ofMillis(30));
     }
 
     public Flux<Message> mailBoxPrimary() {
         return Flux.range(1, 3)
-                   .map(i -> new Message("spam", "0x" + i))
-                   .doOnNext(n -> System.out.println("Message[spam, 0x" + n.payload + "]"))
-                   .doOnNext(n -> consumedSpamCounter.incrementAndGet());
+                .map(i -> new Message("spam", "0x" + i))
+                .doOnNext(n -> System.out.println("Message[spam, 0x" + n.payload + "]"))
+                .doOnNext(n -> consumedSpamCounter.incrementAndGet());
     }
 
     public Flux<Message> mailBoxSecondary() {
         return Flux.range(1, 2)
-                   .map(i -> new Message("job-offer", "please join as in google!"))
-                   .doOnNext(n -> System.out.println("Message[job-offer, please join as in google!]"));
+                .map(i -> new Message("job-offer", "please join as in google!"))
+                .doOnNext(n -> System.out.println("Message[job-offer, please join as in google!]"));
     }
 
     public Flux<String> userSearchInput() {
         return Flux.just("r", "re", "rea", "reac", "reac", "react", "reacto", "reactor")
-                   .concatWith(Flux.just("reactive").delaySubscription(Duration.ofMillis(500)))
-                   .doOnNext(n -> System.out.println("Typed: " + n));
+                .concatWith(Flux.just("reactive").delaySubscription(Duration.ofMillis(500)))
+                .doOnNext(n -> System.out.println("Typed: " + n));
     }
 
     public Mono<String> autoComplete(String word) {
         return Mono.just(word + " project")
-                   .doOnNext(n -> System.out.println("Suggestion: " + n))
-                   .delaySubscription(Duration.ofMillis(100));
+                .doOnNext(n -> System.out.println("Suggestion: " + n))
+                .delaySubscription(Duration.ofMillis(100));
     }
 
     public Mono<Void> openFile() {
@@ -133,7 +132,6 @@ public class CombiningPublishersBase {
         }).doOnNext(n -> System.out.println("Next line: " + n));
     }
 
-
     public Mono<Void> closeFile() {
         return Mono.<Void>fromRunnable(() -> {
             fileClosed.set(true);
@@ -143,12 +141,12 @@ public class CombiningPublishersBase {
 
     public Flux<Mono<String>> tasksToExecute() {
         return Flux.range(1, 3)
-                   .map(i -> Mono.fromSupplier(() -> {
-                                     System.out.println("Executing task: #" + i);
-                                     return "task#" + i;
-                                 })
-                                 .delaySubscription(Duration.ofMillis(250))
-                                 .subscribeOn(Schedulers.parallel()));
+                .map(i -> Mono.fromSupplier(() -> {
+                    System.out.println("Executing task: #" + i);
+                    return "task#" + i;
+                })
+                        .delaySubscription(Duration.ofMillis(250))
+                        .subscribeOn(Schedulers.parallel()));
     }
 
     public Mono<Void> commitTask(String taskId) {
@@ -158,30 +156,30 @@ public class CombiningPublishersBase {
 
     public Flux<String> microsoftTitles() {
         return Flux.just("windows12", "bing2", "office366")
-                   .doOnNext(title -> System.out.println("Realising: " + title))
-                   .delayElements(Duration.ofMillis(150))
-                   .delaySubscription(Duration.ofMillis(250));
+                .doOnNext(title -> System.out.println("Realising: " + title))
+                .delayElements(Duration.ofMillis(150))
+                .delaySubscription(Duration.ofMillis(250));
     }
 
     public Flux<String> blizzardTitles() {
         return Flux.just("wow2", "overwatch3", "warcraft4")
-                   .doOnNext(title -> System.out.println("Realising: " + title))
-                   .delayElements(Duration.ofMillis(150))
-                   .delaySubscription(Duration.ofMillis(350));
+                .doOnNext(title -> System.out.println("Realising: " + title))
+                .delayElements(Duration.ofMillis(150))
+                .delaySubscription(Duration.ofMillis(350));
     }
 
     public Flux<Chassis> carChassisProducer() {
         return Flux.range(1, 3)
-                   .delayElements(Duration.ofMillis(350))
-                   .map(i -> new Chassis(UUID.randomUUID()))
-                   .doOnNext(c -> System.out.println("Chassis produced! #" + c.vin));
+                .delayElements(Duration.ofMillis(350))
+                .map(i -> new Chassis(UUID.randomUUID()))
+                .doOnNext(c -> System.out.println("Chassis produced! #" + c.vin));
     }
 
     public Flux<Engine> carEngineProducer() {
         return Flux.range(1, 3)
-                   .delayElements(Duration.ofMillis(550))
-                   .map(i -> new Engine(UUID.randomUUID()))
-                   .doOnNext(e -> System.out.println("Engine produced! #" + e.vin));
+                .delayElements(Duration.ofMillis(550))
+                .map(i -> new Engine(UUID.randomUUID()))
+                .doOnNext(e -> System.out.println("Engine produced! #" + e.vin));
     }
 
     public Mono<String> sourceA() {
@@ -253,12 +251,12 @@ public class CombiningPublishersBase {
 
         public static Mono<Flux<String>> startStreaming() {
             return Mono.just(Flux.range(1, 20).map(i -> "Message #" + i)
-                       .delayElements(Duration.ofMillis(250))
-                       .doOnNext(s -> System.out.println("Sending message: " + s))
-                       .doFirst(() -> {
-                           System.out.println("Streaming started!");
-                           isOpen.set(true);
-                       }));
+                    .delayElements(Duration.ofMillis(250))
+                    .doOnNext(s -> System.out.println("Sending message: " + s))
+                    .doFirst(() -> {
+                        System.out.println("Streaming started!");
+                        isOpen.set(true);
+                    }));
         }
 
         public static Mono<Void> closeConnection() {

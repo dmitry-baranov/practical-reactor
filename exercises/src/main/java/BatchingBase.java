@@ -20,25 +20,24 @@ public class BatchingBase {
 
     public Mono<Void> writeToDisk(List<Byte> chunk) {
         return Flux.fromIterable(chunk)
-                   .doFirst(() -> diskCounter.incrementAndGet())
-                   .delayElements(Duration.ofMillis(50))
-                   .doOnNext(s -> System.out.println("Written to disk, chunk size: " + chunk.size()))
-                   .then();
+                .doFirst(() -> diskCounter.incrementAndGet())
+                .delayElements(Duration.ofMillis(50))
+                .doOnNext(s -> System.out.println("Written to disk, chunk size: " + chunk.size()))
+                .then();
     }
-
 
     public Flux<Command> inputCommandStream() {
         return Flux.range(0, 100)
-                   .map(i -> new Command("000000" + i % 10, UUID.randomUUID().toString()));
+                .map(i -> new Command("000000" + i % 10, UUID.randomUUID().toString()));
     }
 
     public Mono<Void> sendCommand(Command command) {
         return Mono.just(command)
-                   .doOnNext(s -> System.out.println("Sending command... aggregateId#" + command.getAggregateId()))
-                   .delayElement(Duration.ofMillis(250))
-                   .doOnNext(s -> System.out.println("Command sent... aggregateId#" + command.getAggregateId()))
-                   .then()
-                   .subscribeOn(Schedulers.parallel());
+                .doOnNext(s -> System.out.println("Sending command... aggregateId#" + command.getAggregateId()))
+                .delayElement(Duration.ofMillis(250))
+                .doOnNext(s -> System.out.println("Command sent... aggregateId#" + command.getAggregateId()))
+                .then()
+                .subscribeOn(Schedulers.parallel());
     }
 
     public static class Command {

@@ -27,7 +27,8 @@ class empty_service
         extends AbstractMojo implements Hint {
 
     public void execute() {
-        printHint("Check if operator used in previous exercises supports multiple variants that might suit this purpose");
+        printHint(
+                "Check if operator used in previous exercises supports multiple variants that might suit this purpose");
     }
 }
 
@@ -36,7 +37,8 @@ class multi_result_service
         extends AbstractMojo implements Hint {
 
     public void execute() {
-        printHint("This one is easy! https://projectreactor.io/docs/core/release/reference/#intro-reactive will help you");
+        printHint(
+                "This one is easy! https://projectreactor.io/docs/core/release/reference/#intro-reactive will help you");
     }
 }
 
@@ -45,7 +47,8 @@ class fortune_top_five
         extends AbstractMojo implements Hint {
 
     public void execute() {
-        printHint("This one is easy! https://projectreactor.io/docs/core/release/reference/#intro-reactive will help you");
+        printHint(
+                "This one is easy! https://projectreactor.io/docs/core/release/reference/#intro-reactive will help you");
     }
 }
 
@@ -54,7 +57,8 @@ class nothing_happens_until_you_
         extends AbstractMojo implements Hint {
 
     public void execute() {
-        printHint("This one is easy! https://projectreactor.io/docs/core/release/reference/#reactive.subscribe will help you");
+        printHint(
+                "This one is easy! https://projectreactor.io/docs/core/release/reference/#reactive.subscribe will help you");
     }
 }
 

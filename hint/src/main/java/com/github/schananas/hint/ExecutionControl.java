@@ -8,7 +8,8 @@ class slow_down_there_buckaroo
         extends AbstractMojo implements Hint {
 
     public void execute() {
-        printHint("You need to introduce a delay between each notification. (between each onNext signal): https://projectreactor.io/docs/core/release/reference/#which.time");
+        printHint(
+                "You need to introduce a delay between each notification. (between each onNext signal): https://projectreactor.io/docs/core/release/reference/#which.time");
     }
 }
 

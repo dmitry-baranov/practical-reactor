@@ -22,11 +22,11 @@ public class ErrorHandlingBase {
 
     public Flux<String> probeHeartBeatSignal() {
         return Flux.concat(Flux.just("keep-alive"),
-                           Flux.just("keep-alive"),
-                           Flux.just("keep-alive"),
-                           Flux.never())
-                   .delayElements(Duration.ofSeconds(1))
-                   .doOnNext(n -> System.out.println("Service: " + n));
+                Flux.just("keep-alive"),
+                Flux.just("keep-alive"),
+                Flux.never())
+                .delayElements(Duration.ofSeconds(1))
+                .doOnNext(n -> System.out.println("Service: " + n));
     }
 
     public Mono<String> getCurrentUser() {
@@ -35,7 +35,7 @@ public class ErrorHandlingBase {
 
     public Flux<String> messageNode() {
         return Flux.just("0x1", "0x2")
-                   .concatWith(Flux.error(new RuntimeException("Service shutdown unexpectedly!")));
+                .concatWith(Flux.error(new RuntimeException("Service shutdown unexpectedly!")));
     }
 
     public Flux<String> backupMessageNode() {
@@ -56,13 +56,13 @@ public class ErrorHandlingBase {
 
     public Flux<Mono<String>> getFilesContent() {
         return Flux.just("file1.txt", "file2.txt", "file3.txt")
-                   .doOnNext(n -> System.out.println("Reading file: " + n))
-                   .map(n -> Mono.fromCallable(() -> {
-                       if (n.equals("file2.txt")) {
-                           throw new RuntimeException("file2.txt is broken");
-                       }
-                       return n + " content";
-                   })).doOnError(e -> System.out.println("Error reading file: " + e.getMessage()));
+                .doOnNext(n -> System.out.println("Reading file: " + n))
+                .map(n -> Mono.fromCallable(() -> {
+                    if (n.equals("file2.txt")) {
+                        throw new RuntimeException("file2.txt is broken");
+                    }
+                    return n + " content";
+                })).doOnError(e -> System.out.println("Error reading file: " + e.getMessage()));
     }
 
     public Mono<Integer> temperatureSensor() {
@@ -97,20 +97,20 @@ public class ErrorHandlingBase {
 
     public Mono<String> nodeAlerts() {
         return Mono.fromCallable(() -> {
-                       System.out.println("------------------------------------------------------");
-                       System.out.println("SELECT * FROM alerts LIMIT 1");
-                       if (pollCounter.incrementAndGet() == 5) {
-                           System.out.println("New alert: Node1 is low on disk space!");
-                           return "node1:low_disk_space";
-                       } else if (pollCounter.get() == 7) {
-                           System.out.println("New alert: Node1 is down!");
-                           return "node1:down";
-                       } else {
-                           System.out.println("No alerts found!");
-                           return null;
-                       }
-                   })
-                   .subscribeOn(Schedulers.boundedElastic());
+            System.out.println("------------------------------------------------------");
+            System.out.println("SELECT * FROM alerts LIMIT 1");
+            if (pollCounter.incrementAndGet() == 5) {
+                System.out.println("New alert: Node1 is low on disk space!");
+                return "node1:low_disk_space";
+            } else if (pollCounter.get() == 7) {
+                System.out.println("New alert: Node1 is down!");
+                return "node1:down";
+            } else {
+                System.out.println("No alerts found!");
+                return null;
+            }
+        })
+                .subscribeOn(Schedulers.boundedElastic());
     }
 
     public static class Task {
@@ -136,7 +136,6 @@ public class ErrorHandlingBase {
                 System.out.println("Committing task...");
             });
         }
-
 
         public Mono<Void> rollback(Throwable error) {
             return Mono.fromRunnable(() -> {
